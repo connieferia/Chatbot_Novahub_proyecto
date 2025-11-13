@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novahub SAS - Soluciones Tecnológicas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+    
+        <!-- Chat Bubble Button -->
+    <div class="chat-bubble" id="chatBubble" onclick="toggleChat()">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
+        </svg>
+        <div class="notification-badge" id="notificationBadge" style="display: none;">1</div>
+    </div>
+
+    <!-- Chatbot Container - Initially Hidden -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div>
+                <h3>Novahub - Asistente Virtual</h3>
+            </div>
+            <button class="close-btn" onclick="toggleChat()">×</button>
+        </div>
+
+        <div class="suggestions">
+            <p><strong>Preguntas frecuentes:</strong></p>
+            <div class="suggestion-buttons">
+                <button class="suggestion-btn" onclick="sendSuggestion('¿Qué servicios ofrecen?')">🔧 Servicios</button>
+                <button class="suggestion-btn" onclick="sendSuggestion('¿Cómo puedo contactarlos?')">📞 Contacto</button>
+                <button class="suggestion-btn" onclick="sendSuggestion('¿Cómo puedo hacer una cotización?')">📝 Cotización</button>
+                <button class="suggestion-btn" onclick="sendSuggestion('¿Cuales son los precios de sus productos?')">💰 Precios</button>
+                <button class="suggestion-btn" onclick="sendSuggestion('¿Cómo obtener soporte?')">🆘 Soporte</button>
+                <button class="suggestion-btn" onclick="sendSuggestion('¿A qué se dedica la empresa?')">❓ Información</button>
+                
+            </div>
+        </div>
+
+        <div id="statusMessage"></div>
+
+        <div class="chat-history" id="chatHistory">
+            <!-- Los mensajes aparecerán aquí -->
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator">
+            <span class="typing-dots">●●●</span> El asistente está escribiendo...
+        </div>
+
+        <div class="chat-input-area">
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Escribe tu pregunta..." onkeypress="handleEnter(event)">
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 2L11 13" />
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="chat-actions">
+            <button class="clear-btn" onclick="clearChat()">🗑️ Limpiar chat</button>
+        </div>
+    </div>
+</body>
+</html>
